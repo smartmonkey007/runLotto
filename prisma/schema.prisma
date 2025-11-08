@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// For PostgreSQL (Neon Database)
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RaceType {
+  road
+  trail
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+}
+
+model Lottery {
+  id          String         @id @default(uuid())
+  name        String
+  type        RaceType
+  status      ApprovalStatus @default(pending)
+  openDate    DateTime       @map("open_date")
+  closeDate   DateTime       @map("close_date")
+  url         String
+  infoUrl     String         @map("info_url")
+  distance    String
+  description String         @db.Text
+  eligibility String?        @db.Text
+  createdAt   DateTime       @default(now()) @map("created_at")
+
+  @@map("lotteries")
+}
+
+model Email {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("emails")
+}
